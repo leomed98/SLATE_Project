@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, RefreshControl, Alert } from 'react-native';
 import { Redirect } from 'expo-router';
@@ -47,7 +46,6 @@ export default function HomeScreen() {
 
   const fetchLockState = async () => {
     if (!api) return;
-    
     try {
       const state = await api.getLockState();
       setLockState(state);
@@ -61,7 +59,6 @@ export default function HomeScreen() {
       Alert.alert('Error', 'Please configure your Raspberry Pi URL in Settings');
       return;
     }
-
     try {
       await api.setLockState(newState);
       setLockState({ isLocked: newState, timestamp: new Date().toISOString() });
@@ -76,6 +73,10 @@ export default function HomeScreen() {
     await fetchLockState();
     setIsRefreshing(false);
   };
+
+  // 🆕 CAMERA STREAM URL DEBUG
+  const streamUrl = api?.getCameraStreamUrl() || '';
+  console.log('Camera stream URL in app:', streamUrl);
 
   if (authLoading) {
     return (
@@ -138,8 +139,10 @@ export default function HomeScreen() {
 
       <View style={styles.cameraSection}>
         <Text style={commonStyles.subtitle}>Live Camera</Text>
+
+        {/* 🆕 USE DEBUG STREAM URL */}
         <CameraStream
-          streamUrl={api?.getCameraStreamUrl() || ''}
+          streamUrl={streamUrl}
           enabled={settings.cameraEnabled && isConfigured}
         />
       </View>

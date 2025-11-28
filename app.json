@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Smart Lock Entry",
-    "slug": "Smart Lock Entry",
+    "slug": "smart-lock-entry",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/natively-dark.png",
@@ -43,6 +43,5 @@
     "extra": {
       "router": {}
     }
-  },
-  "scheme": "Smart Lock Entry"
+  }
 }
